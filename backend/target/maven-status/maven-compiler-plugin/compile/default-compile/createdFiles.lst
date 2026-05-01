@@ -1,0 +1,6 @@
+ru\mirea\edutrack\controller\EnrollmentController.class
+ru\mirea\edutrack\dto\EnrollmentDto.class
+ru\mirea\edutrack\dto\CourseDto.class
+ru\mirea\edutrack\controller\CourseController.class
+ru\mirea\edutrack\EduTrackApplication.class
+ru\mirea\edutrack\service\EnrollmentService.class

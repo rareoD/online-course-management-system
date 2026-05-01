@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTrack — демонстрационные страницы</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      color: #1f2937;
+    }
+
+    .app {
+      min-height: 100vh;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: white;
+      padding: 22px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.24);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      opacity: 0.92;
+      padding: 9px 12px;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 24px 54px;
+    }
+
+    .hero {
+      background: white;
+      border-radius: 28px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 26px;
+      align-items: center;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      line-height: 1.14;
+      margin-bottom: 14px;
+      color: #111827;
+    }
+
+    .hero p {
+      color: #64748b;
+      font-size: 17px;
+      line-height: 1.55;
+      max-width: 720px;
+    }
+
+    .hero-card {
+      background: #eef4ff;
+      border: 1px solid #dbeafe;
+      padding: 22px;
+      border-radius: 24px;
+    }
+
+    .hero-card strong {
+      display: block;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .hero-card span {
+      display: block;
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .filters {
+      background: white;
+      border-radius: 22px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr 190px 170px;
+      gap: 14px;
+      align-items: center;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      margin-bottom: 24px;
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      border: 1px solid #d7deea;
+      border-radius: 14px;
+      padding: 13px 14px;
+      outline: none;
+      font-size: 14px;
+      color: #334155;
+      background: #f8fafc;
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin: 26px 0 16px;
+      color: #111827;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+      border: 1px solid #edf2f7;
+      transition: 0.22s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+    }
+
+    .course-cover {
+      height: 135px;
+      padding: 20px;
+      color: white;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .cover-java {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+    }
+
+    .cover-web {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    }
+
+    .cover-data {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: white;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+
+    .course-body {
+      padding: 20px;
+    }
+
+    .course-body h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .course-body p {
+      color: #64748b;
+      line-height: 1.5;
+      font-size: 14px;
+      min-height: 64px;
+    }
+
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 16px 0;
+      color: #475569;
+      font-size: 13px;
+    }
+
+    .course-meta span {
+      background: #f1f5f9;
+      padding: 7px 10px;
+      border-radius: 999px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: #e8eef8;
+      color: #1e40af;
+    }
+
+    .btn-secondary:hover {
+      background: #dbeafe;
+    }
+
+    .course-details {
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 16px 42px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      margin-top: 48px;
+      border: 1px solid #edf2f7;
+    }
+
+    .details-top {
+      background: linear-gradient(135deg, #0f172a, #2563eb);
+      color: white;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .details-top h2 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .details-top p {
+      color: #dbeafe;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .enroll-panel {
+      background: white;
+      color: #111827;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.18);
+    }
+
+    .price {
+      font-size: 32px;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
+
+    .enroll-panel p {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .details-content {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 26px;
+      padding: 28px 34px 34px;
+    }
+
+    .content-block {
+      margin-bottom: 24px;
+    }
+
+    .content-block h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
+    .content-block p,
+    .content-block li {
+      color: #475569;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .lesson-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .lesson-item {
+      border: 1px solid #e5eaf2;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+    }
+
+    .lesson-item strong {
+      color: #111827;
+      font-size: 15px;
+    }
+
+    .lesson-item span {
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .sidebar-card {
+      background: #f8fafc;
+      border: 1px solid #e5eaf2;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .sidebar-card h4 {
+      margin-bottom: 12px;
+      color: #111827;
+      font-size: 17px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid #e5eaf2;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .stat-row:last-child {
+      border-bottom: none;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: #111827;
+      color: white;
+      border-radius: 16px;
+      padding: 15px 18px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22);
+      display: none;
+      max-width: 360px;
+      z-index: 50;
+    }
+
+    .toast.show {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .header {
+        padding: 18px 22px;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .hero,
+      .details-top,
+      .details-content,
+      .filters {
+        grid-template-columns: 1fr;
+      }
+
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">EduTrack</div>
+      <nav class="nav">
+        <a href="#catalog" class="active">Каталог</a>
+        <a href="#course-details">Описание курса</a>
+        <a href="#enroll">Запись</a>
+        <a href="#">Личный кабинет</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="hero" id="catalog">
+        <div>
+          <h1>Каталог онлайн-курсов EduTrack</h1>
+          <p>
+            Выберите учебную программу, изучайте материалы в удобном темпе,
+            проходите тестирование и отслеживайте прогресс обучения в личном кабинете.
+          </p>
+        </div>
+        <div class="hero-card">
+          <strong>Демонстрационная страница</strong>
+          <span>
+            Макет показывает возможный внешний вид каталога курсов и формы записи.
+            Кнопки работают как визуальная демонстрация без подключения к серверу.
+          </span>
+        </div>
+      </section>
+
+      <section class="filters">
+        <input class="input" type="text" placeholder="Поиск курса по названию" />
+        <select class="select">
+          <option>Все категории</option>
+          <option>Программирование</option>
+          <option>Веб-разработка</option>
+          <option>Аналитика данных</option>
+        </select>
+        <select class="select">
+          <option>Любой уровень</option>
+          <option>Начальный</option>
+          <option>Средний</option>
+          <option>Продвинутый</option>
+        </select>
+      </section>
+
+      <h2 class="section-title">Доступные курсы</h2>
+
+      <section class="courses-grid">
+        <article class="course-card">
+          <div class="course-cover cover-java">
+            <span class="badge">Начальный уровень</span>
+            <span class="badge">6 недель</span>
+          </div>
+          <div class="course-body">
+            <h3>Основы Java</h3>
+            <p>
+              Курс знакомит студентов с базовым синтаксисом Java,
+              объектно-ориентированным программированием и созданием простых приложений.
+            </p>
+            <div class="course-meta">
+              <span>12 уроков</span>
+              <span>4 теста</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-secondary" href="#course-details">Подробнее</a>
+              <button class="btn btn-primary" onclick="showToast('Вы записались на курс: Основы Java')">Записаться</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="course-cover cover-web">
+            <span class="badge">Средний уровень</span>
+            <span class="badge">8 недель</span>
+          </div>
+          <div class="course-body">
+            <h3>Веб-разработка</h3>
+            <p>
+              Практический курс по созданию современных интерфейсов,
+              работе с компонентами, маршрутизацией и взаимодействием с REST API.
+            </p>
+            <div class="course-meta">
+              <span>16 уроков</span>
+              <span>6 тестов</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-secondary" href="#course-details">Подробнее</a>
+              <button class="btn btn-primary" onclick="showToast('Вы записались на курс: Веб-разработка')">Записаться</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="course-cover cover-data">
+            <span class="badge">Начальный уровень</span>
+            <span class="badge">5 недель</span>
+          </div>
+          <div class="course-body">
+            <h3>Аналитика данных</h3>
+            <p>
+              Курс предназначен для изучения основ обработки данных,
+              построения отчётов и анализа учебных показателей на практических примерах.
+            </p>
+            <div class="course-meta">
+              <span>10 уроков</span>
+              <span>3 теста</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-secondary" href="#course-details">Подробнее</a>
+              <button class="btn btn-primary" onclick="showToast('Вы записались на курс: Аналитика данных')">Записаться</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="course-details" id="course-details">
+        <div class="details-top">
+          <div>
+            <h2>Основы Java</h2>
+            <p>
+              Демонстрационная страница курса показывает, как студент может ознакомиться
+              с программой обучения, количеством уроков, преподавателем и условиями записи.
+            </p>
+          </div>
+          <div class="enroll-panel" id="enroll">
+            <div class="price">Бесплатно</div>
+            <p>Доступ к материалам открывается сразу после записи на курс.</p>
+            <button class="btn btn-primary" style="width:100%" onclick="showToast('Заявка на запись успешно создана')">
+              Записаться на курс
+            </button>
+          </div>
+        </div>
+
+        <div class="details-content">
+          <div>
+            <div class="content-block">
+              <h3>Описание курса</h3>
+              <p>
+                Курс «Основы Java» предназначен для студентов, которые начинают изучать
+                программирование. В процессе обучения пользователь знакомится с переменными,
+                условиями, циклами, классами, объектами и базовыми принципами разработки.
+              </p>
+            </div>
+
+            <div class="content-block">
+              <h3>Программа обучения</h3>
+              <div class="lesson-list">
+                <div class="lesson-item">
+                  <strong>Урок 1. Введение в Java</strong>
+                  <span>20 минут</span>
+                </div>
+                <div class="lesson-item">
+                  <strong>Урок 2. Переменные и типы данных</strong>
+                  <span>35 минут</span>
+                </div>
+                <div class="lesson-item">
+                  <strong>Урок 3. Условия и циклы</strong>
+                  <span>40 минут</span>
+                </div>
+                <div class="lesson-item">
+                  <strong>Урок 4. Классы и объекты</strong>
+                  <span>45 минут</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="content-block">
+              <h3>Что получит студент</h3>
+              <ul>
+                <li>доступ к структурированным учебным материалам;</li>
+                <li>возможность проходить тесты после уроков;</li>
+                <li>отображение прогресса обучения в личном кабинете;</li>
+                <li>возможность задавать вопросы в комментариях к урокам.</li>
+              </ul>
+            </div>
+          </div>
+
+          <aside>
+            <div class="sidebar-card">
+              <h4>Информация о курсе</h4>
+              <div class="stat-row"><span>Категория</span><strong>Программирование</strong></div>
+              <div class="stat-row"><span>Уроков</span><strong>12</strong></div>
+              <div class="stat-row"><span>Тестов</span><strong>4</strong></div>
+              <div class="stat-row"><span>Уровень</span><strong>Начальный</strong></div>
+              <div class="stat-row"><span>Формат</span><strong>Онлайн</strong></div>
+            </div>
+
+            <div class="sidebar-card">
+              <h4>Преподаватель</h4>
+              <p style="color:#475569; line-height:1.6; font-size:14px;">
+                Иван Петров — преподаватель программирования и автор учебных материалов
+                по Java и backend-разработке.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message + '. Это демонстрационное действие без сохранения данных.';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+  </script>
+</body>
+</html>
